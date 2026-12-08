@@ -1,0 +1,25 @@
+model,data,subset,n,median_abs_error_pct,mean_abs_error_pct,within_10pct,within_20pct,median_bias_pct,rmse_log
+No ML: ward price per m2 x area,transaction,all,14143,21.05,30.83,24.97,47.9,-5.49,0.38
+No ML: ward price per m2 x area,transaction,40m2+,7661,25.0,34.1,21.47,41.51,-3.43,0.41
+No ML: ward price per m2 x area,contract,all,19026,27.88,39.5,19.61,37.64,6.25,0.43
+No ML: ward price per m2 x area,contract,40m2+,15449,26.98,36.15,20.04,38.75,1.78,0.42
+No ML: station price per m2 x area,transaction,all,14143,20.01,28.72,26.13,49.98,-5.83,0.36
+No ML: station price per m2 x area,transaction,40m2+,7661,22.46,30.6,23.3,44.73,-4.51,0.38
+No ML: station price per m2 x area,contract,all,19026,25.48,37.31,21.61,40.57,5.88,0.41
+No ML: station price per m2 x area,contract,40m2+,15449,24.01,33.55,22.38,42.3,1.34,0.39
+Linear regression,transaction,all,14143,15.39,20.25,34.15,61.27,-5.58,0.28
+Linear regression,transaction,40m2+,7661,18.97,22.41,27.16,52.43,-12.86,0.31
+Linear regression,contract,all,19026,16.18,20.97,32.13,59.17,-1.07,0.27
+Linear regression,contract,40m2+,15449,15.28,19.03,33.64,62.17,-4.95,0.26
+Gradient boosting (price per m2 directly),transaction,all,14143,12.88,17.34,40.11,69.55,-6.98,0.24
+Gradient boosting (price per m2 directly),transaction,40m2+,7661,15.87,19.41,32.15,61.98,-9.91,0.26
+Gradient boosting (price per m2 directly),contract,all,19026,13.33,18.37,38.74,67.25,1.15,0.23
+Gradient boosting (price per m2 directly),contract,40m2+,15449,12.74,17.3,40.31,69.68,-1.06,0.22
+Gradient boosting,transaction,all,14143,12.39,16.93,41.82,71.05,-5.23,0.23
+Gradient boosting,transaction,40m2+,7661,15.19,18.81,33.98,64.21,-8.38,0.25
+Gradient boosting,contract,all,19026,13.42,18.75,38.97,67.57,3.56,0.23
+Gradient boosting,contract,40m2+,15449,12.53,17.38,41.11,70.73,1.22,0.22
+Gradient boosting + economic data,transaction,all,14143,16.27,19.29,30.38,61.41,-12.95,0.26
+Gradient boosting + economic data,transaction,40m2+,7661,17.67,20.55,27.83,56.75,-13.88,0.28
+Gradient boosting + economic data,contract,all,19026,13.57,17.8,37.9,67.83,-2.71,0.23
+Gradient boosting + economic data,contract,40m2+,15449,13.41,17.19,38.35,68.99,-4.6,0.22

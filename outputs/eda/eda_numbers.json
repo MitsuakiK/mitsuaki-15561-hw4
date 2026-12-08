@@ -1,0 +1,220 @@
+{
+  "cleaning_log": [
+    [
+      "base data (all of Tokyo)",
+      416372
+    ],
+    [
+      "23 wards only",
+      351910
+    ],
+    [
+      "drop special circumstances (auctions etc.)",
+      348423
+    ],
+    [
+      "drop areas written as an upper bound",
+      348421
+    ],
+    [
+      "floor area 10-200 m2",
+      348111
+    ],
+    [
+      "price per m2 100,000-5,000,000 yen",
+      347168
+    ],
+    [
+      "negative building age set to 0 in 458 rows (no rows removed)",
+      347168
+    ]
+  ],
+  "trend": {
+    "unit_median_2005_2012_min": 56.0,
+    "unit_median_2013": 60.0,
+    "unit_median_last_pre_test_year": 110.8,
+    "last_pre_test_year": 2025,
+    "max_quarter_median_pre_test": 112.0,
+    "test_quarter_median_tx": {
+      "2025Q3": 115.0,
+      "2025Q4": 116.2,
+      "2026Q1": 120.0,
+      "2026Q2": 120.0
+    }
+  },
+  "ward": {
+    "highest": "Minato",
+    "highest_med": 160.0,
+    "lowest": "Adachi",
+    "lowest_med": 57.1,
+    "ratio": 2.8
+  },
+  "station": {
+    "n_stations_ge30": 396,
+    "within_ward_max_over_min_median": 1.64,
+    "within_ward_max_over_min_max": 2.5,
+    "ward_with_max_spread": "Koto"
+  },
+  "location_r2_log_unit_after_quarter": {
+    "ward": 0.31,
+    "station": 0.381,
+    "district": 0.407
+  },
+  "location_n_groups": {
+    "ward": 23,
+    "station": 476,
+    "district": 859
+  },
+  "attributes": {
+    "unit_median_age_0_5": 136.0,
+    "unit_median_age_46plus": 67.2,
+    "corr_spearman_age": -0.53,
+    "corr_spearman_walk": -0.242,
+    "corr_spearman_area": -0.067
+  },
+  "macro_corr": {
+    "m_jgb10y": {
+      "level": -0.62,
+      "change_1y": 0.11
+    },
+    "m_call_rate": {
+      "level": -0.37,
+      "change_1y": 0.34
+    },
+    "m_usdjpy": {
+      "level": 0.71,
+      "change_1y": 0.41
+    },
+    "m_nikkei_log": {
+      "level": 0.92,
+      "change_1y": 0.55
+    },
+    "m_cpi_tokyo": {
+      "level": 0.84,
+      "change_1y": 0.1
+    },
+    "m_cpi_tokyo_yoy": {
+      "level": 0.57,
+      "change_1y": -0.14
+    },
+    "m_rent_tokyo_yoy": {
+      "level": 0.65,
+      "change_1y": -0.05
+    },
+    "m_real_gdp_yoy": {
+      "level": -0.01,
+      "change_1y": 0.18
+    }
+  },
+  "macro_n_quarters_pre_test": 80,
+  "macro_range": {
+    "m_jgb10y": {
+      "pre_test_min": -0.199,
+      "pre_test_max": 1.888,
+      "test_min": 1.419,
+      "test_max": 2.215
+    },
+    "m_call_rate": {
+      "pre_test_min": -0.066,
+      "pre_test_max": 0.514,
+      "test_min": 0.477,
+      "test_max": 0.728
+    },
+    "m_usdjpy": {
+      "pre_test_min": 77.343,
+      "pre_test_max": 155.893,
+      "test_min": 144.503,
+      "test_max": 156.887
+    },
+    "m_nikkei_log": {
+      "pre_test_min": 8.978,
+      "pre_test_max": 10.569,
+      "test_min": 10.512,
+      "test_max": 10.906
+    },
+    "m_cpi_tokyo": {
+      "pre_test_min": 94.7,
+      "pre_test_max": 110.033,
+      "test_min": 110.867,
+      "test_max": 112.0
+    },
+    "m_cpi_tokyo_yoy": {
+      "pre_test_min": -0.023,
+      "pre_test_max": 0.038,
+      "test_min": 0.015,
+      "test_max": 0.033
+    },
+    "m_rent_tokyo_yoy": {
+      "pre_test_min": -0.007,
+      "pre_test_max": 0.01,
+      "test_min": 0.016,
+      "test_max": 0.019
+    },
+    "m_real_gdp_yoy": {
+      "pre_test_min": -0.095,
+      "pre_test_max": 0.087,
+      "test_min": 0.006,
+      "test_max": 0.019
+    }
+  },
+  "price_type_compare_2021Q1_2025Q2": {
+    "transaction survey": {
+      "n": 66237,
+      "median_price_per_m2_10k_yen": 100.0,
+      "median_area_m2": 40.0,
+      "median_age_years": 18.0,
+      "median_walk_min": 6.0,
+      "median_price_10k_yen": 3400.0
+    },
+    "agent contract prices": {
+      "n": 74567,
+      "median_price_per_m2_10k_yen": 90.0,
+      "median_area_m2": 60.0,
+      "median_age_years": 19.0,
+      "median_walk_min": 6.0,
+      "median_price_10k_yen": 5200.0
+    }
+  },
+  "target": {
+    "skew_price": 5.12,
+    "skew_log_price": 0.01
+  },
+  "missing_pct": {
+    "area_m2": {
+      "transaction_survey_pct": 0.0,
+      "agent_contract_prices_pct": 0.0
+    },
+    "age_years": {
+      "transaction_survey_pct": 1.9,
+      "agent_contract_prices_pct": 1.5
+    },
+    "walk_min": {
+      "transaction_survey_pct": 3.1,
+      "agent_contract_prices_pct": 2.2
+    },
+    "rooms": {
+      "transaction_survey_pct": 5.1,
+      "agent_contract_prices_pct": 0.0
+    },
+    "station": {
+      "transaction_survey_pct": 0.1,
+      "agent_contract_prices_pct": 1.4
+    },
+    "district": {
+      "transaction_survey_pct": 0.0,
+      "agent_contract_prices_pct": 0.0
+    },
+    "structure": {
+      "transaction_survey_pct": 1.0,
+      "agent_contract_prices_pct": 2.7
+    },
+    "renovation": {
+      "transaction_survey_pct": 12.5,
+      "agent_contract_prices_pct": 94.6
+    },
+    "far_raw": {
+      "transaction_survey_pct": 1.3,
+      "agent_contract_prices_pct": 100.0
+    }
+  }
+}

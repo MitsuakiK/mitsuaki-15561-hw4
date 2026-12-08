@@ -1,0 +1,14 @@
+input,feature,error_before_pct,error_shuffled_pct,error_increase_pts
+Building age,age_years,11.08,26.57,15.5
+Floor area,area_m2,11.08,14.62,3.54
+Station market level (vs. ward),station_rel_lag,11.08,12.73,1.65
+Renovated or not,renovated,11.08,12.6,1.52
+Layout type (LDK etc.),layout_type,11.08,12.56,1.48
+Ward market level,ward_lag,11.08,12.38,1.3
+District effect,district_rel,11.08,12.26,1.18
+Walk time,walk_min,11.08,12.12,1.04
+Ward,ward,11.08,12.04,0.96
+Number of rooms,rooms,11.08,11.38,0.3
+Number of sales at the station,station_n_log,11.08,11.37,0.29
+Structure,structure,11.08,11.31,0.23
+Storage room (S),storage_room,11.08,11.08,0.01

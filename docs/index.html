@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is a fair price for a used condo in Tokyo?</title>
+<style>
+  :root { --ink:#1a202c; --muted:#4a5568; --line:#e2e8f0; --blue:#2b6cb0; --bg:#f7fafc; --warn:#975a16; --err:#c53030; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Hiragino Sans", sans-serif; color:var(--ink); background:#fff; }
+  header { background:var(--bg); border-bottom:1px solid var(--line); }
+  .wrap { max-width:900px; margin:0 auto; padding:0 20px; }
+  header .wrap { padding-top:40px; padding-bottom:28px; }
+  h1 { font-size:32px; line-height:1.2; margin:0 0 10px; }
+  h2 { font-size:23px; margin:48px 0 12px; padding-top:8px; border-top:1px solid var(--line); }
+  h3 { font-size:17px; margin:26px 0 6px; }
+  .lede { font-size:18px; color:var(--muted); margin:0; }
+  nav { font-size:14px; margin-top:16px; }
+  nav a { color:var(--blue); margin-right:14px; text-decoration:none; white-space:nowrap; }
+  a { color:var(--blue); }
+  figure { margin:20px 0; }
+  figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:6px; }
+  figcaption { font-size:14px; color:var(--muted); margin-top:6px; }
+  table { border-collapse:collapse; width:100%; font-size:14.5px; margin:14px 0; }
+  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:var(--bg); font-weight:600; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tr.final td { font-weight:600; background:#ebf4ff; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin:22px 0 6px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .kpi b { display:block; font-size:26px; color:var(--blue); line-height:1.2; }
+  .kpi span { font-size:13.5px; color:var(--muted); }
+  .note { font-size:14px; color:var(--muted); }
+  .box { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:14px 18px; margin:16px 0; }
+  /* calculator */
+  #calc { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px 16px; margin-top:12px; }
+  #calc label { font-size:13.5px; font-weight:600; display:block; margin-bottom:3px; }
+  #calc input[type=text], #calc select { width:100%; padding:8px 9px; font-size:15px; border:1px solid #cbd5e0; border-radius:6px; background:#fff; }
+  #calc .check { font-weight:400; font-size:14px; }
+  #calc button { grid-column:1/-1; justify-self:start; padding:10px 22px; font-size:15px; font-weight:600; color:#fff; background:var(--blue); border:0; border-radius:6px; cursor:pointer; }
+  .result { margin-top:16px; padding:16px 18px; border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:6px; background:#fff; }
+  .result .price { font-size:30px; font-weight:700; }
+  .result .sub { font-size:16px; font-weight:400; color:var(--muted); }
+  .result .range, .result .detail { font-size:14.5px; margin-top:4px; }
+  .result .detail { color:var(--muted); }
+  .result ul.warn { color:var(--warn); font-size:14px; margin:8px 0 0; padding-left:20px; }
+  .result.error { border-left-color:var(--err); color:var(--err); }
+  footer { margin:60px 0 40px; font-size:13.5px; color:var(--muted); }
+  @media (max-width:600px) { h1 { font-size:26px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>What is a fair price for a used condo in Tokyo?</h1>
+  <p class="lede">A machine-learning model that prices second-hand condominiums in Tokyo's 23 wards from about 250,000 past sales. It is tested on sales it never saw, compared with simple rules of thumb, and open about where it still goes wrong.</p>
+  <nav><a href="#calculator">Calculator</a><a href="#problem">Problem</a><a href="#data">Data</a><a href="#model">Model</a><a href="#evaluation">Evaluation</a><a href="#results">Results</a><a href="#learned">What it learned</a><a href="#fails">Where it fails</a><a href="#inputs">Bad inputs</a><a href="#limits">Limitations</a><a href="#code">Code</a></nav>
+  <div class="kpis">
+    <div class="kpi"><b style="color:#718096">21.1%</b><span><b>Without AI</b> (station ㎡ price × area): median price error. For a ¥10M unit, half land within ±¥2.1M</span></div>
+    <div class="kpi"><b>10.9%</b><span><b>With AI</b> (final model): median price error. For a ¥10M unit, half land within ±¥1.1M</span></div>
+    <div class="kpi"><b>25% → 47%</b><span>share of sales predicted within ±10% (without AI → with AI)</span></div>
+    <div class="kpi"><b>9–12%</b><span>AI error in each of 11 yearly re-tests, 2015–2026 (without AI: 17–22%)</span></div>
+  </div>
+  <p class="note" style="margin-top:10px">All numbers are for sales the model never saw: July 2025 – June 2026, transaction survey, 11,715 sales. What "error" means is explained under <a href="#evaluation">Evaluation</a>. The with/without-AI chart is under <a href="#results">Results</a>, and the comparison of every approach tried is under <a href="#model">Model</a>.</p>
+</div></header>
+
+<main class="wrap">
+
+<h2 id="calculator">Try it: estimate a price</h2>
+<p>Enter a unit's details. The model prices it as of <span id="asof">2026 Q3</span>, using market levels built from sales up to early 2026. Leave a field blank if you do not know it.</p>
+<p id="calc-loading" class="note">Loading the model (about 6 MB)…</p>
+<form id="calc" style="display:none" novalidate>
+  <div><label for="ward">Ward</label><select id="ward"></select></div>
+  <div><label for="station">Nearest station</label><select id="station"></select></div>
+  <div><label for="district">District (町名)</label><select id="district"></select></div>
+  <div><label for="area">Floor area (㎡)</label><input type="text" id="area" value="60" inputmode="decimal"></div>
+  <div><label for="age">Building age (years)</label><input type="text" id="age" value="20" inputmode="decimal"></div>
+  <div><label for="walk">Walk to station (minutes)</label><input type="text" id="walk" value="8" inputmode="decimal"></div>
+  <div><label for="layout">Layout</label><select id="layout">
+    <option value="">Not sure</option><option>1R</option><option>1K</option><option>1DK</option><option>1LDK</option>
+    <option>2K</option><option>2DK</option><option selected>2LDK</option><option>3DK</option><option>3LDK</option><option>4LDK</option>
+    <option value="studio">Studio</option></select>
+    <label class="check"><input type="checkbox" id="storage"> has a storage room (+S)</label></div>
+  <div><label for="structure">Structure</label><select id="structure">
+    <option value="ＲＣ">Reinforced concrete (RC)</option><option value="ＳＲＣ">Steel-reinforced concrete (SRC)</option>
+    <option value="ＳＲＣ、ＲＣ">SRC + RC</option><option value="鉄骨造">Steel frame</option><option value="">Not sure</option></select></div>
+  <div><label for="renovated">Renovated?</label><select id="renovated">
+    <option value="">Not sure</option><option value="yes">Yes</option><option value="no" selected>No</option></select></div>
+  <button type="submit">Estimate price</button>
+</form>
+<div id="result" class="result" aria-live="polite"></div>
+<p class="note">The "typical range" comes from how far actual prices landed from the model's predictions in the test year: half fell between −7% and +14% of the estimate. This is a statistical estimate from public data, not an appraisal and not financial advice.</p>
+
+<h2 id="problem">The problem, and why machine learning</h2>
+<p>I would like to buy a home in Tokyo one day, and the first question for any listing is whether the asking price is reasonable. The usual yardstick is <em>the area's typical price per square metre × floor area</em>. But prices differ a lot from unit to unit, depending on building age, distance to the station, layout, whether the unit was renovated, and how these combine. On recent data, this rule of thumb is off by about 21% for a typical unit (¥12 million on a ¥60 million flat).</p>
+<p>Pricing a unit from its features is a natural supervised-learning task: there are hundreds of thousands of past sales with prices (labels), the effects are clearly non-linear (a building loses value fastest in its first years), and they interact (renovation matters much more for an old building than a new one). Writing all of that by hand is impractical. A model can learn it from the data, and its accuracy can be checked against sales it never saw.</p>
+<figure><img src="figures/market.png" alt="Line chart of the median price per square metre of used condos in Tokyo's 23 wards by quarter, 2005 to 2026, rising from about 600 thousand yen to about 1.2 million yen since 2013. The validation and test periods are shaded at the right."><figcaption>The market itself moved a lot, and the test period is above anything in the training data. The model has to cope with prices it has never seen.</figcaption></figure>
+
+<h2 id="data">Data</h2>
+<table>
+  <tr><th>Source</th><th>What it contains</th><th>Use</th></tr>
+  <tr><td><a href="https://www.reinfolib.mlit.go.jp/">MLIT Real Estate Information Library</a> (不動産情報ライブラリ) — <em>transaction survey</em> (不動産取引価格情報)</td><td>Every reported used-condo sale in Tokyo, 2005 Q3 – 2026 Q2: price, ward, district, nearest station and walk time, floor area, layout, year built, structure, renovation flag, zoning</td><td>Training and testing</td></tr>
+  <tr><td>Same library — <em>agent contract prices</em> (成約価格情報, from the REINS listing system), 2021 Q1 onward</td><td>Same fields, but prices recorded by real-estate agents at contract</td><td>Used only to check accuracy, never for training, to see whether the model also works on data from a different source</td></tr>
+  <tr><td>Macro data: 10-year JGB yield (<a href="https://www.mof.go.jp/jgbs/reference/interest_rate/">MOF</a>), call rate, USD/JPY and bank lending rates (<a href="https://www.stat-search.boj.or.jp/">Bank of Japan</a>), Tokyo CPI and rents (<a href="https://www.e-stat.go.jp/">e-Stat</a>), Nikkei 225 and real GDP (<a href="https://fred.stlouisfed.org/">FRED</a>), construction cost deflator and condo starts (<a href="https://www.mlit.go.jp/">MLIT</a>)</td><td>Quarterly economic indicators</td><td>Tested, not used in the final model (see below)</td></tr>
+</table>
+<p>Prices and floor areas were downloaded as CSV files; the macro series are fetched by a script that records each URL and download time. Cleaning kept the 23 wards only and dropped sales flagged as special circumstances (auctions, sales between relatives, etc.). It also kept only floor areas of 10–200 ㎡ and prices of ¥100k–5M per ㎡ (to remove data-entry errors). This left <b>347,168</b> sales out of 416,372 rows for Tokyo, of which about 250,000 are transaction-survey sales.</p>
+<p><b>Input → output.</b> The model takes a unit's ward, district, nearest station, walk time, floor area, building age, number of rooms, layout type, structure and renovation flag. It also uses the recent market level of its ward and station (computed from earlier sales). It outputs a price in yen.</p>
+
+<h2 id="model">The model, and why this one</h2>
+<p>The final model is <b>gradient-boosted decision trees</b> (scikit-learn's <code>HistGradientBoostingRegressor</code>). It adds up about 2,000 small decision trees, each correcting the errors of the previous ones. Three design choices mattered most:</p>
+<ol>
+  <li><b>Predict the gap to the local market, not the price itself.</b> A tree model can only output values it has seen, and test-period prices are higher than anything in training. So the model predicts how far a unit sits above or below its ward's recent market level (e.g. "+8%"). The market level is the median price per ㎡ in that ward over the quarters 2–5 before the sale. That much delay is needed because sales are published with a lag, so a buyer would only have those quarters.</li>
+  <li><b>Standardize the market level for the unit mix.</b> A raw ward median mixes "how expensive the land is" with "what kind of units happened to sell" (e.g. Setagaya sells many older units far from stations). Each sale is first converted to what a standard unit would have cost, using age, walk time, size, rooms and structure effects estimated by regression. Medians are taken after that conversion. This cut the quarter-to-quarter noise in the ward levels by about a third.</li>
+  <li><b>Add the renovation flag and layout type</b>, two fields that are in the data but are often ignored. Renovation alone cut the error for family-size units from 13.6% to 11.8% on the validation year.</li>
+</ol>
+<figure><img src="figures/versions.png" alt="Horizontal bar chart of validation-period median error for each development step: ward rule 21.1%, station rule 20.0%, linear regression 15.4%, gradient boosting predicting price directly 12.9%, predicting the gap to market 12.4%, with macro data 16.3% (rejected), without ward momentum 12.2%, two-stage macro forecast 13.2% (rejected), standardized market level 11.4%, plus renovation and layout 10.3% (final)."><figcaption>Every step was judged on the validation year only; the test year was not used for any of these choices.</figcaption></figure>
+<h3>Alternatives considered</h3>
+<table>
+  <tr><th>Alternative</th><th>Validation error</th><th>Why not chosen</th></tr>
+  <tr><td>Rule of thumb: ward or station ㎡ price × area</td><td class="num">20–21%</td><td>No information about the unit itself. Kept as the non-AI baseline.</td></tr>
+  <tr><td>Linear regression (Ridge)</td><td class="num">15.4%</td><td>Easy to explain, but every factor has one fixed effect. It cannot learn that value drops fastest in the first years, or that renovation matters more for old buildings.</td></tr>
+  <tr><td>Gradient boosting on the price itself</td><td class="num">12.9%</td><td>Cannot predict above the highest price seen in training. That is a real problem in a market that keeps setting records.</td></tr>
+  <tr><td>Adding interest rates, CPI, stock prices, construction costs, etc. as inputs</td><td class="num">16.3%</td><td>Sales are only dated by quarter (to protect privacy), so economic effects can be learned from about 80 quarterly examples. With so few, the indicators acted as a "date stamp". When rates in 2025 rose above anything in the history, the model treated 2025 like the worst years of the past. A separate two-stage forecast of the market move (13.2%) was also worse than simply extending the recent trend.</td></tr>
+</table>
+<p class="note">A neural network was not tried. On tabular data of this kind, tree ensembles are usually as accurate and much easier to inspect. The remaining error is mostly due to missing information, not model flexibility (see <a href="#limits">Limitations</a>).</p>
+
+<h2 id="evaluation">How it was evaluated</h2>
+<ul>
+  <li><b>Split by time, not at random.</b> Training: sales up to June 2024. Validation (for every design choice above): July 2024 – June 2025. Test: July 2025 – June 2026, used once, after all choices were fixed; the final model was refitted on data up to June 2025 with unchanged settings. A random split would let the model learn from other sales in the same quarter, which a real buyer could not do.</li>
+  <li><b>Metric: median absolute percentage error</b> of the predicted price. Buyers think in percentages, and the median is not dominated by a few broken records. I also report the share within ±10% and the median bias (positive = too high).
+    <div class="box"><b>How to read "10.9% error".</b> For each test sale, take how far the prediction was from the actual price, in percent, and line these up from smallest to largest. 10.9% is the middle value. For a unit that actually sold for ¥10 million, <b>half of the predictions fell between ¥8.91M and ¥11.09M (±¥1.09M); the other half were further off</b>. Without AI (21.1%), the same half spreads from ¥7.89M to ¥12.11M (±¥2.11M). "47% within ±10%" means that for about half of the sales, the prediction was between ¥9M and ¥11M on a ¥10M unit.</div></li>
+  <li><b>Two kinds of test data:</b> the transaction survey (same source as training) and agent contract prices, which the model never saw. Results are shown for all sizes and for family-size units (≥ 40 ㎡).</li>
+  <li><b>Non-AI baselines:</b> the ward and station rules of thumb.</li>
+</ul>
+
+<h2 id="results">Results</h2>
+<figure><img src="figures/compare.png" alt="Three horizontal bar charts of test-period median error by model. Transaction survey, all sizes: ward rule 22.2%, station rule 21.1%, linear regression 16.8%, earlier gradient boosting 12.5%, final gradient boosting 10.9%. Family-size units: 26.0, 23.9, 20.7, 15.3, 12.5%. Agent contract prices: 29.2, 26.9, 17.4, 14.4, 13.8%."><figcaption>Test year (July 2025 – June 2026). The final model roughly halves the error of the best rule of thumb on both data sources.</figcaption></figure>
+<table>
+  <tr><th>Test year</th><th class="num">Median error</th><th class="num">Within ±10%</th><th class="num">Median bias</th></tr>
+  <tr><td>No AI: station ㎡ price × area — transaction survey</td><td class="num">21.1%</td><td class="num">25%</td><td class="num">−7.2%</td></tr>
+  <tr class="final"><td>Final model — transaction survey, all sizes (n = 11,715)</td><td class="num">10.9%</td><td class="num">47%</td><td class="num">−2.8%</td></tr>
+  <tr class="final"><td>Final model — transaction survey, ≥ 40 ㎡ (n = 5,977)</td><td class="num">12.5%</td><td class="num">41%</td><td class="num">−4.7%</td></tr>
+  <tr class="final"><td>Final model — agent contract prices, all sizes (n = 21,033)</td><td class="num">13.8%</td><td class="num">38%</td><td class="num">+5.7%</td></tr>
+  <tr class="final"><td>Final model — agent contract prices, ≥ 40 ㎡ (n = 16,946)</td><td class="num">12.9%</td><td class="num">40%</td><td class="num">+3.6%</td></tr>
+</table>
+<p>The test error (10.9%) is close to the validation error (10.3%), so the design choices were not tuned to one lucky year.</p>
+<figure><img src="figures/pred_actual.png" alt="Two density scatter plots of predicted versus actual price on log scales for the test year, for the transaction survey and agent contract prices. Points cluster along the diagonal with dashed plus or minus 10 percent lines."><figcaption>Predicted vs. actual price, test year. Darker = more sales.</figcaption></figure>
+<h3>Is one test year enough? Two extra checks</h3>
+<p>The test year might simply have been an easy one. So, without changing the model's settings, I checked it in two other ways (and did not adjust the model after seeing the results).</p>
+<div class="box"><b>Check 1: a rolling test, one year at a time</b><br>
+<b>What I did:</b> train on data up to June 2015, predict July 2015 – June 2016, then move one year forward and repeat, 11 times in all. The last run is the main test year. Each run is retrained only on data from before its test year.<br>
+<b>Result:</b> the AI's error was <b>9–12% in every year</b>, including the COVID period. In every year, that was about half of the rule of thumb's error (17–22%). Both got a little worse after 2023, when prices rose fastest and the year-old market level lagged behind.</div>
+<figure><img src="figures/rolling.png" alt="Line charts of median error by test year 2015 to 2025. The final model stays between 9 and 12 percent for all sizes and between 9 and 12.5 percent for family-size units, while the rules of thumb stay between 17 and 26 percent."><figcaption>Horizontal axis: test year. Vertical axis: median error. Blue: with AI. Grey: without AI.</figcaption></figure>
+<div class="box"><b>Check 2: a random 2/3 – 1/3 split</b><br>
+<b>What I did:</b> ignoring dates, split all sales at random into two-thirds for training and one-third for testing.<br>
+<b>Result:</b> on the same July 2025 – June 2026 sales, the error is 10.1% with the random split and 10.9% with the time split. The random split looks about one point better, because the model can learn from other sales in the same period. A real buyer cannot do that, since those sales are not yet published.<br>
+<b>Conclusion:</b> every number on this page uses the stricter time split.</div>
+
+<h2 id="learned">What the model learned</h2>
+<figure><img src="figures/importance.png" alt="Horizontal bar chart: median error after shuffling each input. Building age raises the error from 11.1% to 26.6%; floor area to 14.6%; station price level 12.7%; renovation 12.6%; layout type 12.6%; ward level 12.4%; district 12.3%; walk time 12.1%; ward 12.0%; rooms, number of station sales, structure and storage room change it by 0.3 points or less."><figcaption>Shuffling one input randomly destroys its information. The more the error rises (in percentage points), the more the model relies on that input. Building age dominates.</figcaption></figure>
+<figure><img src="figures/effects.png" alt="Three line charts of learned effects on price per square metre. Age: a new unit is about 50% above a 20-year-old one, falling steeply in the first years and more slowly after 40. Walk: small change up to 10 minutes, then a drop of about 10% between 10 and 15 minutes. Area: very small units around 15 square metres are about 30% higher per square metre, flat from 25 to 60, slightly higher above 80."><figcaption>Effects are not straight lines. A unit loses about 21% of its ㎡ price in its first 10 years, against about 15% between years 40 and 50. Walk time hardly matters up to 10 minutes, then drops about 10% by 15 minutes. Tiny investor studios cost the most per ㎡.</figcaption></figure>
+<figure><img src="figures/combo.png" alt="Two line charts. Left: price versus age for 3-minute and 15-minute walks, roughly parallel lines about 14 to 19 percent apart. Right: price versus age for renovated and not renovated units; the gap grows from about 3 percent at age 5 to about 32 percent at age 40 and older."><figcaption>Factors interact. Renovation adds about 3% for a 5-year-old unit but about 30% for a 40-year-old one, which a simple additive formula would miss.</figcaption></figure>
+
+<h2 id="fails">Where it still fails</h2>
+<figure><img src="figures/errors.png" alt="Bar charts of test-period median error by group. By floor area: 9.1% for 25 square metres or less, about 12% for 30 to 80, 14.3% above 85. By age: 8.4% for 5 years or less rising to about 13.5% above 35 years. By price: about 10% below 50 million yen rising to 14.9% above 120 million yen."><figcaption>Errors are largest for old buildings, large units and expensive units.</figcaption></figure>
+<ul>
+  <li><b>Expensive and central units.</b> Above ¥80 million the model predicts 8–10% too low, and Minato and Shibuya have the largest errors (13–14%). The market level is about a year old, so the fastest-rising segment is underestimated. Within these wards, floor level and views (which the data lack) also matter most.</li>
+  <li><b>Old buildings</b> (35+ years): their condition and the quality of any renovation vary a lot, and the data only say "renovated: yes/no".</li>
+  <li><b>Agent contract prices.</b> The model is about 6% too high on average, mostly for small and cheap units (+19–22%) and in central wards. The two data sources contain different kinds of small units, so a model trained on one carries a level shift to the other.</li>
+  <li><b>Outliers.</b> About 10% of test transactions are off by more than 30%. The largest misses are sales recorded far below (or above) the market. Examples: a 100 ㎡ unit in Roppongi at ¥50 million, or a 15 ㎡ unit in Koenji at ¥1.9 million. These look like data problems rather than model errors. They may not be ordinary market sales: partial-share sales, sales between related parties, forced sales, or typos. Sales flagged as special circumstances (auctions, etc.) were removed at the start, but unflagged ones cannot be told apart.</li>
+</ul>
+
+<h2 id="inputs">How the code handles errors and unexpected inputs</h2>
+<ul>
+  <li><b>Dirty data:</b> rows with special circumstances, implausible ㎡ prices or sizes outside 10–200 ㎡ are dropped, and every rule and its row count is logged. A negative building age (sold before completion) is set to 0. Ranged values such as "30–60 minutes" to the station are flagged.</li>
+  <li><b>Missing values</b> (e.g. no renovation flag, no layout) are passed to the model as missing. Gradient boosting learns which way to send missing values, so no guessing is needed.</li>
+  <li><b>Rare or unseen categories:</b> a station with few sales is pulled toward its ward's level (weight n / (n + 10)). An unknown station or district falls back to the ward level. A structure or layout type that never appeared in training is treated as missing.</li>
+  <li><b>Calculator inputs:</b> non-numbers, negative values and sizes outside 10–200 ㎡ are rejected with a message. Values that are valid but rare in the data (e.g. 60+ years old, 25+ minutes' walk, very small area per room) produce a warning instead of a silent answer. The in-browser model was checked to give exactly the same predictions as the Python model.</li>
+  <li><b>No data leakage:</b> market levels use only quarters that would already be published. The district effect is computed out-of-fold, and the test year was used once. One slip is worth recording: during development, a diagnostic table briefly printed the test year's average market move. It was not used for any decision, and every selection rule had been fixed in advance.</li>
+</ul>
+
+<h2 id="limits">Limitations</h2>
+<ul>
+  <li><b>Missing information:</b> floor level, orientation, view, management quality, building size and the details of any renovation are not in the public data. They probably explain much of the remaining ~11% error.</li>
+  <li><b>Rounded data:</b> floor areas are published in 5 ㎡ steps and prices to two significant figures. A real 22 ㎡ unit appears as 20 or 25 ㎡, which alone can move the ㎡ price by over 10% for small units.</li>
+  <li><b>Stale market level:</b> the level the model starts from is about a year old. In a fast-rising market, predictions run low, and the test year shows a −3% bias.</li>
+  <li><b>Macro data could not be used well.</b> The public sales data give only the quarter of each sale, not the date, so that individual deals cannot be identified. Indicators that should matter, such as construction costs or interest rates, can therefore only be matched to prices quarter by quarter. That holds even for indicators published daily or monthly. From 2005 to 2026 there are only about 80 quarters, so the model has about 80 examples of "the economy moved → the market moved". That is too few to separate a real effect from "it happened to be that period", and accuracy did not improve. In 2024–25, rates and prices also rose together, unlike in the training years, so the relationship learned from the past did not hold.</li>
+  <li><b>Scope:</b> Tokyo's 23 wards, used condominiums only. This is not an appraisal and not investment advice.</li>
+</ul>
+
+<h2 id="code">Code and reproducibility</h2>
+<p>All code, the cleaned-data pipeline and step-by-step instructions to reproduce every number and figure on this page are in the GitHub repository: <a id="repo-link" href="https://github.com/">GitHub repository</a>. The README lists the order of scripts. Data preparation, EDA, model training, experiments, the one-time test, the rolling checks, the analysis, the figures and the export of the in-browser model each have their own script.</p>
+
+<footer>15.561 · Fall 2026 · HW4 (AI-assisted machine learning project). Data: MLIT Real Estate Information Library and the public statistics listed above.</footer>
+</main>
+<script src="app.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+quarter,ward,station,area_m2,age_years,walk_min,layout,renovation,price_yen,predicted_price_yen,error_pct
+2026Q1,Kita,本蓮沼,15,38.0,13.0,１Ｒ,not renovated,50000000,7620000.0,-85.0
+2026Q1,Nakano,野方,15,41.0,6.0,１Ｒ,not renovated,42000000,8990000.0,-79.0
+2025Q4,Itabashi,上板橋,50,55.0,15.0,２ＬＤＫ,not renovated,55000000,12130000.0,-78.0
+2025Q4,Ota,多摩川,45,27.0,5.0,２ＬＤＫ,renovated,180000000,44810000.0,-75.0
+2025Q4,Meguro,中目黒,70,43.0,5.0,open floor,not renovated,350000000,106880000.0,-69.0
+2026Q1,Katsushika,四ツ木,25,31.0,7.0,１Ｋ,not renovated,34000000,11990000.0,-65.0
+2025Q4,Suginami,八幡山,25,31.0,10.0,,not renovated,50000000,17930000.0,-64.0
+2025Q3,Edogawa,平井(東京),65,25.0,1.0,open floor,renovated,140000000,52030000.0,-63.0
+2025Q3,Minato,六本木,100,14.0,2.0,２ＬＤＫ,,50000000,533760000.0,968.0
+2025Q4,Koto,越中島,25,7.0,2.0,,,3500000,35120000.0,903.0
+2026Q1,Taito,浅草(東武・都営・メトロ),55,2.0,19.0,２ＬＤ＋Ｓ,not renovated,6300000,61330000.0,873.0
+2026Q2,Suginami,高円寺,15,29.0,9.0,１Ｋ,not renovated,1900000,17370000.0,814.0
+2025Q3,Shibuya,代官山,90,1.0,5.0,２ＤＫ,not renovated,47000000,396750000.0,744.0
+2025Q4,Suginami,南阿佐ケ谷,60,28.0,1.0,,not renovated,8200000,67510000.0,723.0
+2025Q4,Shinagawa,新馬場,40,46.0,4.0,２ＤＫ,renovated,4700000,37940000.0,707.0
+2026Q1,Itabashi,板橋区役所前,200,21.0,3.0,１Ｋ,not renovated,22000000,169570000.0,671.0

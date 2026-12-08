@@ -1,0 +1,21 @@
+group,model,data,subset,n,median_abs_error_pct,mean_abs_error_pct,within_10pct,within_20pct,median_bias_pct,rmse_log
+No ML,Ward price per m2 x area,transaction,all,11715,22.22,31.64,23.4,45.69,-7.32,0.39
+No ML,Ward price per m2 x area,transaction,40m2+,5977,26.0,34.63,19.88,39.4,-7.69,0.42
+No ML,Ward price per m2 x area,contract,all,21033,29.23,40.03,17.7,35.0,3.91,0.44
+No ML,Ward price per m2 x area,contract,40m2+,16946,28.0,36.45,18.32,36.13,-2.19,0.42
+No ML,Station price per m2 x area,transaction,all,11715,21.1,29.4,25.1,47.7,-7.22,0.37
+No ML,Station price per m2 x area,transaction,40m2+,5977,23.95,31.16,22.1,42.5,-8.03,0.39
+No ML,Station price per m2 x area,contract,all,21033,26.88,37.89,19.02,37.92,4.6,0.41
+No ML,Station price per m2 x area,contract,40m2+,16946,25.39,33.74,19.78,39.68,-1.02,0.39
+ML,Linear regression,transaction,all,11715,16.84,21.48,31.22,57.99,-6.52,0.29
+ML,Linear regression,transaction,40m2+,5977,20.73,24.02,23.49,47.9,-16.44,0.33
+ML,Linear regression,contract,all,21033,17.43,22.17,29.46,56.5,-3.89,0.28
+ML,Linear regression,contract,40m2+,16946,16.2,19.41,31.45,60.38,-8.28,0.26
+ML,Gradient boosting (version 5),transaction,all,11715,12.54,17.63,41.37,70.27,-4.12,0.24
+ML,Gradient boosting (version 5),transaction,40m2+,5977,15.34,19.82,33.95,63.21,-7.48,0.26
+ML,Gradient boosting (version 5),contract,all,21033,14.41,20.49,36.69,64.1,5.93,0.24
+ML,Gradient boosting (version 5),contract,40m2+,16946,13.24,18.68,39.24,68.0,3.48,0.23
+ML,Gradient boosting (final: adjusted market level + renovation + layout),transaction,all,11715,10.95,15.68,46.5,76.69,-2.83,0.21
+ML,Gradient boosting (final: adjusted market level + renovation + layout),transaction,40m2+,5977,12.51,17.11,40.86,72.51,-4.71,0.23
+ML,Gradient boosting (final: adjusted market level + renovation + layout),contract,all,21033,13.76,19.71,37.79,65.92,5.72,0.23
+ML,Gradient boosting (final: adjusted market level + renovation + layout),contract,40m2+,16946,12.87,18.37,40.0,69.33,3.64,0.22

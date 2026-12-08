@@ -1,0 +1,20 @@
+{
+  "linear": {
+    "alpha": 0.1
+  },
+  "gbt": {
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 100,
+    "learning_rate": 0.05
+  },
+  "gbt_macro": {
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 100,
+    "learning_rate": 0.05
+  },
+  "gbt_raw": {
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 100,
+    "learning_rate": 0.05
+  }
+}

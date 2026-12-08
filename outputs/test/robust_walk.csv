@@ -1,0 +1,103 @@
+test_period,training_data_until,model,data,subset,n,median_abs_error_pct,mean_abs_error_pct,within_10pct,within_20pct,median_bias_pct,rmse_log
+2015-07 to 2016-06,2015-06,No ML: ward price per m2 x area,transaction,all,12618,21.57,28.24,24.19,46.84,-6.67,0.35
+2015-07 to 2016-06,2015-06,No ML: ward price per m2 x area,transaction,40m2+,7011,19.12,26.75,27.41,52.03,-1.65,0.32
+2015-07 to 2016-06,2015-06,No ML: station price per m2 x area,transaction,all,12618,19.71,26.71,26.13,50.65,-6.28,0.34
+2015-07 to 2016-06,2015-06,No ML: station price per m2 x area,transaction,40m2+,7011,17.36,24.75,30.1,56.44,-2.12,0.3
+2015-07 to 2016-06,2015-06,Final model: gradient boosting,transaction,all,12618,11.57,15.59,44.25,74.01,-3.97,0.23
+2015-07 to 2016-06,2015-06,Final model: gradient boosting,transaction,40m2+,7011,10.79,14.5,46.85,78.02,-3.09,0.2
+2016-07 to 2017-06,2016-06,No ML: ward price per m2 x area,transaction,all,12965,20.0,27.77,26.12,49.84,-3.57,0.34
+2016-07 to 2017-06,2016-06,No ML: ward price per m2 x area,transaction,40m2+,7268,18.53,27.15,28.47,53.73,3.17,0.32
+2016-07 to 2017-06,2016-06,No ML: station price per m2 x area,transaction,all,12965,18.72,26.35,28.54,53.0,-3.07,0.33
+2016-07 to 2017-06,2016-06,No ML: station price per m2 x area,transaction,40m2+,7268,16.84,25.25,32.02,57.79,2.75,0.3
+2016-07 to 2017-06,2016-06,Final model: gradient boosting,transaction,all,12965,10.71,15.2,47.1,75.39,0.94,0.2
+2016-07 to 2017-06,2016-06,Final model: gradient boosting,transaction,40m2+,7268,10.39,14.63,48.43,77.01,2.61,0.19
+2017-07 to 2018-06,2017-06,No ML: ward price per m2 x area,transaction,all,13312,20.0,27.6,26.34,49.67,-3.69,0.34
+2017-07 to 2018-06,2017-06,No ML: ward price per m2 x area,transaction,40m2+,7166,18.52,26.81,29.29,53.22,4.26,0.31
+2017-07 to 2018-06,2017-06,No ML: station price per m2 x area,transaction,all,13312,18.42,26.13,28.51,53.22,-3.33,0.32
+2017-07 to 2018-06,2017-06,No ML: station price per m2 x area,transaction,40m2+,7166,16.27,24.69,32.75,58.51,2.78,0.3
+2017-07 to 2018-06,2017-06,Final model: gradient boosting,transaction,all,13312,10.04,14.26,49.88,78.88,-0.81,0.19
+2017-07 to 2018-06,2017-06,Final model: gradient boosting,transaction,40m2+,7166,9.51,13.36,52.11,80.99,-0.35,0.18
+2018-07 to 2019-06,2018-06,No ML: ward price per m2 x area,transaction,all,13436,20.95,28.82,25.12,48.07,-3.06,0.34
+2018-07 to 2019-06,2018-06,No ML: ward price per m2 x area,transaction,40m2+,7197,19.12,28.99,28.12,52.12,6.06,0.33
+2018-07 to 2019-06,2018-06,No ML: station price per m2 x area,transaction,all,13436,19.07,27.39,26.84,52.0,-3.29,0.33
+2018-07 to 2019-06,2018-06,No ML: station price per m2 x area,transaction,40m2+,7197,16.85,26.65,30.72,56.9,4.8,0.31
+2018-07 to 2019-06,2018-06,Final model: gradient boosting,transaction,all,13436,9.48,14.02,52.4,80.63,-0.18,0.19
+2018-07 to 2019-06,2018-06,Final model: gradient boosting,transaction,40m2+,7197,9.34,13.43,53.24,81.66,1.24,0.18
+2019-07 to 2020-06,2019-06,No ML: ward price per m2 x area,transaction,all,13739,20.0,29.01,25.0,49.06,-3.7,0.35
+2019-07 to 2020-06,2019-06,No ML: ward price per m2 x area,transaction,40m2+,7437,19.17,29.73,27.36,51.74,6.12,0.34
+2019-07 to 2020-06,2019-06,No ML: station price per m2 x area,transaction,all,13739,18.57,27.35,27.43,53.42,-3.02,0.33
+2019-07 to 2020-06,2019-06,No ML: station price per m2 x area,transaction,40m2+,7437,17.09,27.19,30.52,56.54,4.91,0.32
+2019-07 to 2020-06,2019-06,Final model: gradient boosting,transaction,all,13739,9.1,13.62,53.74,82.24,-1.56,0.19
+2019-07 to 2020-06,2019-06,Final model: gradient boosting,transaction,40m2+,7437,9.09,13.31,53.92,82.33,-0.57,0.18
+2020-07 to 2021-06,2020-06,No ML: ward price per m2 x area,transaction,all,16283,20.0,27.94,26.41,50.35,-4.0,0.34
+2020-07 to 2021-06,2020-06,No ML: ward price per m2 x area,transaction,40m2+,8965,19.46,28.78,28.05,51.17,3.55,0.34
+2020-07 to 2021-06,2020-06,No ML: ward price per m2 x area,contract,all,7338,20.91,32.29,25.88,48.43,10.0,0.35
+2020-07 to 2021-06,2020-06,No ML: ward price per m2 x area,contract,40m2+,6194,19.44,28.67,27.58,51.24,6.74,0.32
+2020-07 to 2021-06,2020-06,No ML: station price per m2 x area,transaction,all,16283,18.02,26.21,28.75,54.5,-3.72,0.32
+2020-07 to 2021-06,2020-06,No ML: station price per m2 x area,transaction,40m2+,8965,17.36,26.22,30.54,56.02,2.4,0.31
+2020-07 to 2021-06,2020-06,No ML: station price per m2 x area,contract,all,7338,19.0,30.61,29.14,52.04,9.31,0.34
+2020-07 to 2021-06,2020-06,No ML: station price per m2 x area,contract,40m2+,6194,17.2,26.68,31.55,55.72,6.1,0.31
+2020-07 to 2021-06,2020-06,Final model: gradient boosting,transaction,all,16283,9.21,13.22,53.32,82.19,-0.83,0.18
+2020-07 to 2021-06,2020-06,Final model: gradient boosting,transaction,40m2+,8965,9.6,13.24,51.76,82.42,-2.06,0.18
+2020-07 to 2021-06,2020-06,Final model: gradient boosting,contract,all,7338,10.89,15.56,46.63,74.18,6.36,0.19
+2020-07 to 2021-06,2020-06,Final model: gradient boosting,contract,40m2+,6194,9.86,13.82,50.42,78.87,4.79,0.17
+2021-07 to 2022-06,2021-06,No ML: ward price per m2 x area,transaction,all,14978,18.52,26.83,27.57,53.52,-4.78,0.33
+2021-07 to 2022-06,2021-06,No ML: ward price per m2 x area,transaction,40m2+,7856,19.32,28.07,27.13,51.45,-0.3,0.33
+2021-07 to 2022-06,2021-06,No ML: ward price per m2 x area,contract,all,15561,20.69,32.06,26.21,48.72,8.25,0.35
+2021-07 to 2022-06,2021-06,No ML: ward price per m2 x area,contract,40m2+,12747,19.12,27.88,28.47,52.0,4.32,0.32
+2021-07 to 2022-06,2021-06,No ML: station price per m2 x area,transaction,all,14978,17.39,25.43,29.33,56.61,-5.03,0.31
+2021-07 to 2022-06,2021-06,No ML: station price per m2 x area,transaction,40m2+,7856,17.85,25.71,29.19,55.54,-1.76,0.31
+2021-07 to 2022-06,2021-06,No ML: station price per m2 x area,contract,all,15561,18.6,30.39,29.2,52.71,7.69,0.34
+2021-07 to 2022-06,2021-06,No ML: station price per m2 x area,contract,40m2+,12747,16.69,25.72,32.01,57.17,3.86,0.3
+2021-07 to 2022-06,2021-06,Final model: gradient boosting,transaction,all,14978,9.74,13.68,51.09,81.15,-3.05,0.19
+2021-07 to 2022-06,2021-06,Final model: gradient boosting,transaction,40m2+,7856,10.8,13.77,46.86,79.85,-6.0,0.19
+2021-07 to 2022-06,2021-06,Final model: gradient boosting,contract,all,15561,10.51,15.1,47.9,75.59,4.19,0.19
+2021-07 to 2022-06,2021-06,Final model: gradient boosting,contract,40m2+,12747,9.57,13.14,51.85,80.28,2.33,0.17
+2022-07 to 2023-06,2022-06,No ML: ward price per m2 x area,transaction,all,14422,18.68,27.74,28.23,52.85,-3.06,0.33
+2022-07 to 2023-06,2022-06,No ML: ward price per m2 x area,transaction,40m2+,7419,20.66,29.95,26.51,48.67,0.86,0.35
+2022-07 to 2023-06,2022-06,No ML: ward price per m2 x area,contract,all,15591,21.08,33.32,25.63,47.94,7.81,0.37
+2022-07 to 2023-06,2022-06,No ML: ward price per m2 x area,contract,40m2+,12704,19.55,28.67,27.27,51.01,3.82,0.33
+2022-07 to 2023-06,2022-06,No ML: station price per m2 x area,transaction,all,14422,17.4,26.02,29.95,56.46,-2.87,0.32
+2022-07 to 2023-06,2022-06,No ML: station price per m2 x area,transaction,40m2+,7419,18.32,27.36,28.09,53.86,-0.07,0.33
+2022-07 to 2023-06,2022-06,No ML: station price per m2 x area,contract,all,15591,19.32,31.88,27.96,51.36,7.72,0.35
+2022-07 to 2023-06,2022-06,No ML: station price per m2 x area,contract,40m2+,12704,17.56,26.79,30.28,55.42,4.1,0.31
+2022-07 to 2023-06,2022-06,Final model: gradient boosting,transaction,all,14422,9.13,13.46,53.45,81.9,-0.32,0.19
+2022-07 to 2023-06,2022-06,Final model: gradient boosting,transaction,40m2+,7419,9.74,13.71,50.94,81.2,-1.96,0.19
+2022-07 to 2023-06,2022-06,Final model: gradient boosting,contract,all,15591,11.57,16.34,43.98,72.82,7.21,0.2
+2022-07 to 2023-06,2022-06,Final model: gradient boosting,contract,40m2+,12704,10.55,14.28,47.65,77.5,5.48,0.18
+2023-07 to 2024-06,2023-06,No ML: ward price per m2 x area,transaction,all,14742,19.92,29.25,26.24,50.71,-4.0,0.36
+2023-07 to 2024-06,2023-06,No ML: ward price per m2 x area,transaction,40m2+,7890,22.02,31.57,24.27,46.05,0.0,0.38
+2023-07 to 2024-06,2023-06,No ML: ward price per m2 x area,contract,all,17051,22.86,34.4,23.51,44.48,5.49,0.38
+2023-07 to 2024-06,2023-06,No ML: ward price per m2 x area,contract,40m2+,14224,21.87,31.07,24.43,46.18,2.0,0.36
+2023-07 to 2024-06,2023-06,No ML: station price per m2 x area,transaction,all,14742,18.54,27.57,27.87,53.28,-4.13,0.34
+2023-07 to 2024-06,2023-06,No ML: station price per m2 x area,transaction,40m2+,7890,19.89,28.74,26.2,50.27,-1.17,0.35
+2023-07 to 2024-06,2023-06,No ML: station price per m2 x area,contract,all,17051,21.04,32.55,25.63,48.09,5.62,0.36
+2023-07 to 2024-06,2023-06,No ML: station price per m2 x area,contract,40m2+,14224,19.79,28.89,26.95,50.49,2.44,0.34
+2023-07 to 2024-06,2023-06,Final model: gradient boosting,transaction,all,14742,9.65,14.1,51.47,80.8,-1.1,0.2
+2023-07 to 2024-06,2023-06,Final model: gradient boosting,transaction,40m2+,7890,10.64,14.61,47.45,78.14,-2.19,0.2
+2023-07 to 2024-06,2023-06,Final model: gradient boosting,contract,all,17051,11.97,16.84,42.96,71.68,6.7,0.2
+2023-07 to 2024-06,2023-06,Final model: gradient boosting,contract,40m2+,14224,11.17,15.64,45.5,74.76,5.43,0.19
+2024-07 to 2025-06,2024-06,No ML: ward price per m2 x area,transaction,all,14143,21.05,30.83,24.97,47.9,-5.49,0.38
+2024-07 to 2025-06,2024-06,No ML: ward price per m2 x area,transaction,40m2+,7661,25.0,34.1,21.47,41.51,-3.43,0.41
+2024-07 to 2025-06,2024-06,No ML: ward price per m2 x area,contract,all,19026,27.88,39.5,19.61,37.64,6.25,0.43
+2024-07 to 2025-06,2024-06,No ML: ward price per m2 x area,contract,40m2+,15449,26.98,36.15,20.04,38.75,1.78,0.42
+2024-07 to 2025-06,2024-06,No ML: station price per m2 x area,transaction,all,14143,20.01,28.72,26.13,49.98,-5.83,0.36
+2024-07 to 2025-06,2024-06,No ML: station price per m2 x area,transaction,40m2+,7661,22.46,30.6,23.3,44.73,-4.51,0.38
+2024-07 to 2025-06,2024-06,No ML: station price per m2 x area,contract,all,19026,25.48,37.31,21.61,40.57,5.88,0.41
+2024-07 to 2025-06,2024-06,No ML: station price per m2 x area,contract,40m2+,15449,24.01,33.55,22.38,42.3,1.34,0.39
+2024-07 to 2025-06,2024-06,Final model: gradient boosting,transaction,all,14143,10.32,14.83,48.76,78.36,-2.38,0.21
+2024-07 to 2025-06,2024-06,Final model: gradient boosting,transaction,40m2+,7661,11.53,15.79,43.66,75.0,-4.27,0.21
+2024-07 to 2025-06,2024-06,Final model: gradient boosting,contract,all,19026,12.98,18.35,39.88,68.43,5.28,0.22
+2024-07 to 2025-06,2024-06,Final model: gradient boosting,contract,40m2+,15449,12.19,17.1,42.13,71.64,3.5,0.21
+2025-07 to 2026-06,2025-06,No ML: ward price per m2 x area,transaction,all,11715,22.22,31.64,23.4,45.69,-7.32,0.39
+2025-07 to 2026-06,2025-06,No ML: ward price per m2 x area,transaction,40m2+,5977,26.0,34.63,19.88,39.4,-7.69,0.42
+2025-07 to 2026-06,2025-06,No ML: ward price per m2 x area,contract,all,21033,29.23,40.03,17.7,35.0,3.91,0.44
+2025-07 to 2026-06,2025-06,No ML: ward price per m2 x area,contract,40m2+,16946,28.0,36.45,18.32,36.13,-2.19,0.42
+2025-07 to 2026-06,2025-06,No ML: station price per m2 x area,transaction,all,11715,21.1,29.4,25.1,47.7,-7.22,0.37
+2025-07 to 2026-06,2025-06,No ML: station price per m2 x area,transaction,40m2+,5977,23.95,31.16,22.1,42.5,-8.03,0.39
+2025-07 to 2026-06,2025-06,No ML: station price per m2 x area,contract,all,21033,26.88,37.89,19.02,37.92,4.6,0.41
+2025-07 to 2026-06,2025-06,No ML: station price per m2 x area,contract,40m2+,16946,25.39,33.74,19.78,39.68,-1.02,0.39
+2025-07 to 2026-06,2025-06,Final model: gradient boosting,transaction,all,11715,10.95,15.68,46.5,76.69,-2.83,0.21
+2025-07 to 2026-06,2025-06,Final model: gradient boosting,transaction,40m2+,5977,12.51,17.11,40.86,72.51,-4.71,0.23
+2025-07 to 2026-06,2025-06,Final model: gradient boosting,contract,all,21033,13.76,19.71,37.79,65.92,5.72,0.23
+2025-07 to 2026-06,2025-06,Final model: gradient boosting,contract,40m2+,16946,12.87,18.37,40.0,69.33,3.64,0.22
