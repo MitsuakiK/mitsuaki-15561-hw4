@@ -2,7 +2,7 @@
 
 A machine-learning model that prices second-hand condominiums in Tokyo's 23 wards. It is evaluated on a later year it never saw and compared with rules of thumb (ward or station price per m² × floor area).
 
-- **Webpage:** `docs/index.html`, published with GitHub Pages (link in the repository description)
+- **Webpage:** <https://mitsuakik.github.io/mitsuaki-15561-hw4/> (source in `docs/`, published with GitHub Pages)
 - **Final model:** gradient-boosted trees (scikit-learn `HistGradientBoostingRegressor`). The model predicts how far a unit sits above or below its ward's recent, unit-mix-standardized market level.
 - **Test year (Jul 2025 – Jun 2026), transaction survey:** median absolute error of the price **10.9%**, against **21.1%** for the best rule of thumb.
 
